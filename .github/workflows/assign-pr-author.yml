@@ -16,4 +16,6 @@ concurrency:
 
 jobs:
   assign:
-    uses: netsecdevio/silas-tools/.github/workflows/reusable-pr-author.yml@25ebcd886d81cebcd48ff066c2d9536b95a09cd5
+    uses: netsecdevio/silas-tools/.github/workflows/reusable-pr-author.yml@f43de1eecd2c5e3296189a7f07a7e5d54c7030a6
+    secrets:
+      author-assignment-token: ${{ secrets.PR_AUTHOR_ASSIGNMENT_TOKEN }}
