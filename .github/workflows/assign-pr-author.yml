@@ -1,0 +1,19 @@
+name: Assign PR author
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: pr-author-${{ github.event.pull_request.number || 'reconcile' }}
+  cancel-in-progress: false
+
+jobs:
+  assign:
+    uses: netsecdevio/silas-tools/.github/workflows/reusable-pr-author.yml@25ebcd886d81cebcd48ff066c2d9536b95a09cd5
